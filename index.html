@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0810">
+<title>ELIXIR ENTERTAINMENT | Official Auditions</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #0b0810;
+  --purple: #bd91e8;
+  --light: #eee5f5;
+  --muted: #aaa0b5;
+  --panel: #17121e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--light);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #33263d;
+  position: sticky;
+  top: 0;
+  background: #0b0810f2;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 7px;
+  font-weight: 900;
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  font-size: 12px;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+nav a:hover { color: var(--purple); }
+
+.hero {
+  min-height: 650px;
+  padding: 100px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg,#0b0810 5%,#0b0810e8 55%,#0b081070),
+    url("https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.eyebrow {
+  color: var(--purple);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 100px);
+  line-height: 1;
+  margin: 25px 0;
+  letter-spacing: -3px;
+}
+
+h1 span { color: var(--purple); }
+
+.hero p {
+  color: #c4b8ce;
+  max-width: 520px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--purple);
+  color: #130d19;
+  padding: 16px 30px;
+  border: none;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #e0c6fa; }
+
+section {
+  padding: 90px 9%;
+}
+
+.section-title {
+  font-size: clamp(30px,5vw,48px);
+  margin: 12px 0;
+}
+
+.description {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #3b2b47;
+  padding: 30px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.card h3 {
+  color: var(--purple);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.card p { color: var(--muted); }
+
+.audition {
+  background: #100c16;
+}
+
+.form-box {
+  max-width: 750px;
+  background: var(--panel);
+  padding: 35px;
+  border: 1px solid #453451;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 13px;
+  color: #d9cce3;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #0d0a12;
+  color: white;
+  border: 1px solid #4b3a55;
+  padding: 14px;
+  font-family: inherit;
+  border-radius: 2px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--purple);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 15px 0;
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.checkbox input {
+  width: auto;
+  margin-top: 5px;
+}
+
+.message {
+  display: none;
+  background: #263022;
+  padding: 15px;
+  margin-top: 20px;
+  color: #d9f0cb;
+}
+
+footer {
+  padding: 50px 8%;
+  text-align: center;
+  border-top: 1px solid #33263d;
+}
+
+footer .logo { margin-bottom: 10px; }
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:650px) {
+  header {
+    height: auto;
+    padding: 18px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  nav { gap: 13px; }
+  nav a { font-size: 10px; }
+  .hero { min-height: 550px; padding: 60px 7%; }
+  section { padding: 65px 7%; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .form-box { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ELIXIR</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#auditions">AUDITIONS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="eyebrow">ELIXIR ENTERTAINMENT · UK</div>
+
+  <h1>
+    YOUR FUTURE.<br>
+    <span>YOUR STAGE.</span>
+  </h1>
+
+  <p>
+    We are searching for the next generation of K-pop stars.
+    Show us your talent, your passion and your individuality.
+    Your journey begins with ELIXIR.
+  </p>
+
+  <div>
+    <a href="#auditions" class="btn">APPLY FOR AN AUDITION →</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">WELCOME TO ELIXIR</div>
+  <h2 class="section-title">DISCOVER YOUR POTENTIAL.</h2>
+
+  <p class="description">
+    ELIXIR ENTERTAINMENT is a K-pop agency concept
+    focused on discovering and developing exceptional
+    artists across the United Kingdom.
+    We welcome aspiring performers interested in
+    girl groups, boy groups and solo careers.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>VOCAL</h3>
+      <p>Showcase your singing voice and musical ability.</p>
+    </div>
+
+    <div class="card">
+      <h3>DANCE</h3>
+      <p>Show your choreography, movement and stage skills.</p>
+    </div>
+
+    <div class="card">
+      <h3>RAP</h3>
+      <p>Showcase your flow, rhythm and individuality.</p>
+    </div>
+
+    <div class="card">
+      <h3>PERFORMANCE</h3>
+      <p>Show us your confidence and stage presence.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="audition" id="auditions">
+  <div class="eyebrow">UK AUDITION PROGRAMME</div>
+  <h2 class="section-title">YOUR AUDITION STARTS HERE.</h2>
+
+  <p class="description">
+    Complete the application below to express your interest
+    in joining the ELIXIR talent search.
+  </p>
+
+  <div class="form-box">
+
+    <form id="auditionForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Full name *</label>
+          <input name="name" required placeholder="Your full name">
+        </div>
+
+        <div class="field">
+          <label>Email address *</label>
+          <input name="email" type="email" required placeholder="Your email">
+        </div>
+
+        <div class="field">
+          <label>Age *</label>
+          <input name="age" type="number" min="1" max="100" required>
+        </div>
+
+        <div class="field">
+          <label>Town / City *</label>
+          <input name="city" required placeholder="Your UK location">
+        </div>
+
+        <div class="field">
+          <label>Audition pathway *</label>
+          <select name="pathway" required>
+            <option value="">Choose one</option>
+            <option>Girl group</option>
+            <option>Boy group</option>
+            <option>Solo artist</option>
+            <option>Open to both</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Audition category *</label>
+          <select name="category" required>
+            <option value="">Choose one</option>
+            <option>Vocal</option>
+            <option>Dance</option>
+            <option>Rap</option>
+            <option>Performance</option>
+            <option>Multiple talents</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Audition video link *</label>
+          <input name="video" type="url" required
+            placeholder="Paste a link to your audition video">
+        </div>
+
+        <div class="field full">
+          <label>Tell us about yourself</label>
+          <textarea name="bio"
+            placeholder="Tell us about your musical background, experience and ambitions."></textarea>
+        </div>
+
+        <div class="field full">
+          <label class="checkbox">
+            <input type="checkbox" required>
+            I confirm that the information I have provided is accurate
+            and that I have permission to submit the audition material.
+          </label>
+        </div>
+
+        <div class="field full">
+          <button type="submit" class="btn">
+            SUBMIT AUDITION APPLICATION
+          </button>
+        </div>
+
+      </div>
+
+      <p class="note">
+        This demonstration form does not transmit or store applications.
+        A secure application service must be connected before public use.
+      </p>
+
+    </form>
+
+    <div class="message" id="message">
+      Thank you for your interest in ELIXIR ENTERTAINMENT!
+      This was a demonstration submission only.
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="eyebrow">GET IN TOUCH</div>
+  <h2 class="section-title">YOUR JOURNEY STARTS WITH US.</h2>
+  <p class="description">
+    Interested in becoming part of the next generation of K-pop?
+    Keep an eye out for official ELIXIR audition announcements.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">ELIXIR</div>
+  <p>ENTERTAINMENT · UK K-POP TALENT SEARCH</p>
+  <p>© 2026 ELIXIR ENTERTAINMENT</p>
+</footer>
+
+<script>
+document.getElementById("auditionForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").style.display = "block";
+
+  this.reset();
+
+  document.getElementById("message")
+    .scrollIntoView({behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
+
