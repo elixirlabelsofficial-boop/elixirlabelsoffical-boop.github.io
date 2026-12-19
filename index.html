@@ -492,7 +492,11 @@ footer p {
 
   <div class="form-box">
 
-    <form id="auditionForm">
+    <form
+  id="auditionForm"
+  action="https://formspree.io/f/xbgyaejn"
+  method="POST"
+><input type="hidden" name="_subject" value="New ELIXIR ENTERTAINMENT Audition Application">
 
       <div class="form-grid">
 
@@ -750,27 +754,10 @@ footer p {
 
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- ELIXIR AUDITION FORM -->
 
-<script>
-
-document.getElementById("auditionForm")
-.addEventListener("submit", function(event) {
-
-  event.preventDefault();
-
-  document.getElementById("message").style.display = "block";
-
-  this.reset();
-
-  document.getElementById("message")
-  .scrollIntoView({
-    behavior: "smooth"
-  });
-
-});
-
-</script>
+</body>
+</html>
 
 </body>
 </html>
