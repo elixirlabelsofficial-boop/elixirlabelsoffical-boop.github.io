@@ -1,25 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>ELIXIR ENTERTAINMENT | Official Website</title>
+<meta name="theme-color" content="#ffffff">
+
+<title>ELIXIR ENTERTAINMENT</title>
 
 <style>
+
+/* RESET */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-:root {
-  --black: #080808;
-  --white: #ffffff;
-  --muted: #aaaaaa;
-  --panel: #151515;
-  --border: #383838;
 }
 
 html {
@@ -27,39 +22,40 @@ html {
 }
 
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
 }
 
 /* HEADER */
 
 header {
-  min-height: 85px;
+  width: 100%;
+  min-height: 90px;
   padding: 18px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #333333;
   position: sticky;
   top: 0;
-  background: #080808f5;
+  background: #080808;
   z-index: 100;
 }
 
 .logo {
-  font-size: 29px;
-  letter-spacing: 8px;
+  font-size: 30px;
   font-weight: 900;
-  color: white;
+  letter-spacing: 8px;
+  color: #ffffff;
 }
 
 .logo small {
   display: block;
+  text-align: center;
   font-size: 9px;
   letter-spacing: 5px;
-  text-align: center;
 }
 
 nav {
@@ -69,7 +65,7 @@ nav {
 }
 
 nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 2px;
@@ -79,142 +75,153 @@ nav a:hover {
   color: #aaaaaa;
 }
 
-/* WHITE GRADIENT HOMEPAGE */
+/* HOMEPAGE - WHITE GRADIENT */
 
 .hero {
-  min-height: 680px;
+  min-height: 700px;
   padding: 100px 9%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
 
   background: linear-gradient(
     135deg,
     #ffffff 0%,
-    #eeeeee 25%,
-    #cccccc 50%,
-    #777777 75%,
-    #080808 100%
+    #f8f8f8 25%,
+    #e5e5e5 50%,
+    #cccccc 75%,
+    #ffffff 100%
   );
 
   color: #080808;
 }
 
+.hero .eyebrow {
+  color: #333333;
+}
+
 .eyebrow {
-  color: #333333;
+  font-size: 11px;
   letter-spacing: 5px;
-  font-size: 12px;
   font-weight: bold;
+  color: #bbbbbb;
 }
 
-h1 {
-  font-size: clamp(43px, 8vw, 90px);
+.hero h1 {
+  color: #080808;
+  font-size: clamp(42px, 8vw, 90px);
   line-height: 1.05;
-  margin: 25px 0;
   letter-spacing: -3px;
+  margin: 25px 0;
 }
 
-h1 span {
-  color: #333333;
+.hero h1 span {
+  color: #666666;
 }
 
 .hero p {
   color: #222222;
-  max-width: 550px;
+  max-width: 570px;
   margin-bottom: 35px;
+  font-size: 15px;
 }
+
+/* BUTTONS */
 
 .btn {
   display: inline-block;
-  background: #080808;
-  color: white;
   padding: 16px 30px;
+  background: #080808;
+  color: #ffffff;
   border: 1px solid #080808;
   text-decoration: none;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  font-size: 12px;
   cursor: pointer;
-  transition: .3s;
+  transition: 0.3s;
 }
 
 .btn:hover {
-  background: white;
-  color: black;
+  background: transparent;
+  color: #080808;
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
 section {
-  padding: 85px 9%;
+  padding: 90px 9%;
 }
 
 .section-title {
   font-size: clamp(30px, 5vw, 48px);
-  margin: 12px 0;
+  margin: 15px 0;
   letter-spacing: 1px;
 }
 
 .description {
-  color: var(--muted);
-  max-width: 650px;
+  color: #aaaaaa;
+  max-width: 680px;
   margin-bottom: 35px;
 }
 
-/* TALENT CARDS */
+/* ABOUT */
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
   gap: 20px;
 }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
   padding: 35px;
-  transition: .3s;
+  background: #151515;
+  border: 1px solid #383838;
+  transition: 0.3s;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  border-color: white;
+  border-color: #ffffff;
 }
 
 .card h3 {
-  color: white;
   letter-spacing: 4px;
   margin-bottom: 12px;
 }
 
 .card p {
-  color: var(--muted);
+  color: #aaaaaa;
   font-size: 14px;
 }
 
-/* AUDITION FORM */
+/* AUDITIONS */
 
 .audition {
   background: #101010;
 }
 
 .form-box {
-  max-width: 780px;
-  background: var(--panel);
+  max-width: 800px;
   padding: 35px;
-  border: 1px solid var(--border);
+  background: #151515;
+  border: 1px solid #383838;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 22px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .full {
@@ -222,26 +229,36 @@ section {
 }
 
 label {
-  font-size: 13px;
   color: #eeeeee;
+  font-size: 13px;
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  background: #090909;
-  color: white;
+  padding: 15px;
+  background: #080808;
+  color: #ffffff;
   border: 1px solid #555555;
-  padding: 14px;
-  font-family: inherit;
   border-radius: 2px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: #080808;
+  color: #ffffff;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 1px solid white;
+  outline: 1px solid #ffffff;
 }
 
 input::placeholder,
@@ -256,39 +273,39 @@ textarea {
 
 .checkbox {
   display: flex;
-  gap: 10px;
   align-items: flex-start;
+  gap: 12px;
 }
 
 .checkbox input {
   width: auto;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .note {
-  color: var(--muted);
+  color: #aaaaaa;
   font-size: 12px;
-  margin: 18px 0;
+  margin-top: 20px;
 }
 
 .message {
   display: none;
-  background: #202020;
-  border: 1px solid white;
   padding: 20px;
+  border: 1px solid #ffffff;
   margin-top: 20px;
+  color: #ffffff;
 }
 
 /* CONTACT */
 
 .contact-email {
   display: inline-block;
-  color: white;
-  font-size: clamp(16px, 3vw, 23px);
+  color: #ffffff;
+  font-size: clamp(16px, 3vw, 24px);
   text-decoration: underline;
-  text-underline-offset: 7px;
-  margin: 15px 0;
+  text-underline-offset: 8px;
   overflow-wrap: anywhere;
+  margin: 15px 0;
 }
 
 .contact-email:hover {
@@ -298,23 +315,25 @@ textarea {
 /* FOOTER */
 
 footer {
-  padding: 50px 8%;
+  padding: 55px 8%;
   text-align: center;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #383838;
 }
 
 footer .logo {
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 footer p {
-  color: var(--muted);
+  color: #aaaaaa;
   font-size: 12px;
+  margin: 5px;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
-@media(max-width:650px) {
+@media(max-width: 650px) {
+
   header {
     flex-direction: column;
     gap: 15px;
@@ -322,7 +341,7 @@ footer p {
 
   nav {
     justify-content: center;
-    gap: 15px;
+    gap: 14px;
   }
 
   nav a {
@@ -331,7 +350,7 @@ footer p {
 
   .hero {
     min-height: 560px;
-    padding: 65px 7%;
+    padding: 70px 7%;
   }
 
   section {
@@ -349,7 +368,9 @@ footer p {
   .form-box {
     padding: 22px;
   }
+
 }
+
 </style>
 </head>
 
@@ -358,6 +379,7 @@ footer p {
 <!-- NAVIGATION -->
 
 <header>
+
   <div class="logo">
     ELIXIR
     <small>ENTERTAINMENT</small>
@@ -369,6 +391,7 @@ footer p {
     <a href="#auditions">AUDITIONS</a>
     <a href="#contact">CONTACT</a>
   </nav>
+
 </header>
 
 <main>
@@ -388,9 +411,10 @@ footer p {
 
   <p>
     We are searching for the next generation
-    of K-pop stars. Show us your talent,
-    your passion and your individuality.
-    Your journey begins with ELIXIR.
+    of K-pop stars.
+
+    Bring your talent, your passion and your
+    individuality. Your journey starts with ELIXIR.
   </p>
 
   <div>
@@ -415,13 +439,13 @@ footer p {
 
   <p class="description">
     ELIXIR ENTERTAINMENT is a luxury K-pop
-    entertainment agency focused on discovering
-    and developing exceptional artists across
-    the United Kingdom.
+    agency concept focused on discovering
+    and developing exceptional artists
+    across the United Kingdom.
 
-    We welcome aspiring male and female trainees
-    with dreams of becoming the next generation
-    of K-pop stars.
+    We aim to develop the next generation
+    of K-pop girl groups and boy groups,
+    welcoming ambitious male and female trainees.
   </p>
 
   <div class="cards">
@@ -446,7 +470,7 @@ footer p {
 
 </section>
 
-<!-- AUDITIONS -->
+<!-- AUDITION APPLICATION -->
 
 <section class="audition" id="auditions">
 
@@ -459,9 +483,11 @@ footer p {
   </h2>
 
   <p class="description">
-    Think you have what it takes?
+    Think you have what it takes to become
+    an ELIXIR trainee?
+
     Complete the application below to express
-    your interest in joining ELIXIR ENTERTAINMENT.
+    your interest in joining our agency.
   </p>
 
   <div class="form-box">
@@ -471,97 +497,195 @@ footer p {
       <div class="form-grid">
 
         <div class="field">
-          <label>Full name *</label>
-          <input name="name" required placeholder="Your full name">
-        </div>
 
-        <div class="field">
-          <label>Email address *</label>
-          <input name="email" type="email" required placeholder="Your email address">
-        </div>
-
-        <div class="field">
-          <label>Age *</label>
-          <input name="age" type="number" min="1" max="100" required placeholder="Your age">
-        </div>
-
-        <div class="field">
-          <label>Ethnicity (optional)</label>
-          <input name="ethnicity" placeholder="Optional">
-        </div>
-
-        <!-- EXACTLY TWO AUDITION PATHWAYS -->
-
-        <div class="field">
-          <label>Audition pathway *</label>
-
-          <select name="pathway" required>
-            <option value="">Choose your pathway</option>
-            <option value="Male Trainee">Male Trainee</option>
-            <option value="Female Trainee">Female Trainee</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Audition category *</label>
-
-          <select name="category" required>
-            <option value="">Choose one</option>
-            <option value="Vocal">Vocal</option>
-            <option value="Rap">Rap</option>
-          </select>
-        </div>
-
-        <div class="field full">
-          <label>Audition video link *</label>
+          <label for="name">Full name *</label>
 
           <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Your full name"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="email">Email address *</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Your email address"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="age">Age *</label>
+
+          <input
+            id="age"
+            name="age"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Your age"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="ethnicity">
+            Ethnicity (optional)
+          </label>
+
+          <input
+            id="ethnicity"
+            name="ethnicity"
+            type="text"
+            placeholder="Optional">
+
+        </div>
+
+        <!-- MALE AND FEMALE TRAINEE DROPDOWN -->
+
+        <div class="field">
+
+          <label for="pathway">
+            Audition pathway *
+          </label>
+
+          <select
+            id="pathway"
+            name="pathway"
+            required>
+
+            <option value="">
+              Choose your pathway
+            </option>
+
+            <option value="Male Trainee">
+              Male Trainee
+            </option>
+
+            <option value="Female Trainee">
+              Female Trainee
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- AUDITION CATEGORY -->
+
+        <div class="field">
+
+          <label for="category">
+            Audition category *
+          </label>
+
+          <select
+            id="category"
+            name="category"
+            required>
+
+            <option value="">
+              Choose your category
+            </option>
+
+            <option value="Vocal">
+              Vocal
+            </option>
+
+            <option value="Rap">
+              Rap
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="field full">
+
+          <label for="video">
+            Audition video link *
+          </label>
+
+          <input
+            id="video"
             name="video"
             type="url"
-            required
-            placeholder="Paste a link to your audition video">
+            placeholder="Paste your audition video link"
+            required>
+
         </div>
 
         <div class="field full">
-          <label>Tell us about yourself</label>
+
+          <label for="bio">
+            Tell us about yourself
+          </label>
 
           <textarea
+            id="bio"
             name="bio"
             placeholder="Tell us about your musical background, experience and ambitions."></textarea>
+
         </div>
 
         <div class="field full">
+
           <label class="checkbox">
-            <input type="checkbox" required>
+
+            <input
+              type="checkbox"
+              required>
+
             <span>
               I confirm that the information I have
               provided is accurate and that I have
               permission to submit the audition material.
             </span>
+
           </label>
+
         </div>
 
         <div class="field full">
-          <button type="submit" class="btn">
+
+          <button
+            type="submit"
+            class="btn">
+
             SUBMIT AUDITION APPLICATION
+
           </button>
+
         </div>
 
       </div>
 
       <p class="note">
-        Demonstration form only. Applications are
-        not currently transmitted or stored.
+        This is currently a demonstration form.
+        Applications are not transmitted or stored.
         A secure application system must be connected
-        before accepting real applications.
+        before accepting real auditions.
       </p>
 
     </form>
 
     <div class="message" id="message">
-      Thank you for your interest in ELIXIR ENTERTAINMENT!
+
+      Thank you for your interest in ELIXIR
+      ENTERTAINMENT!
+
       This was a demonstration submission only.
       Your application has not been sent.
+
     </div>
 
   </div>
@@ -581,18 +705,22 @@ footer p {
   </h2>
 
   <p class="description">
-    Have a question about auditions or ELIXIR
-    ENTERTAINMENT? We'd love to hear from you.
+    Have questions about auditions or
+    ELIXIR ENTERTAINMENT?
+
+    Contact our team using the email below.
   </p>
 
   <a
     class="contact-email"
     href="mailto:elixirlabelsofficial@gmail.com?subject=Enquiry%20-%20ELIXIR%20Entertainment">
+
     elixirlabelsofficial@gmail.com
+
   </a>
 
   <p class="description">
-    Click our email address to write to the ELIXIR team.
+    Click the email address to write to us.
   </p>
 
 </section>
@@ -613,7 +741,7 @@ footer p {
   </p>
 
   <p>
-    UK K-POP TALENT SEARCH
+    UK K-POP AUDITIONS
   </p>
 
   <p>
@@ -622,7 +750,10 @@ footer p {
 
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
 document.getElementById("auditionForm")
 .addEventListener("submit", function(event) {
 
@@ -633,11 +764,13 @@ document.getElementById("auditionForm")
   this.reset();
 
   document.getElementById("message")
-  .scrollIntoView({ behavior: "smooth" });
+  .scrollIntoView({
+    behavior: "smooth"
+  });
 
 });
+
 </script>
 
 </body>
 </html>
-
